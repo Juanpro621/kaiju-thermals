@@ -20,7 +20,19 @@ breathes atomic fire when your CPU or GPU runs hot.
 Temperatures come from [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor);
 RAM from Win32. Thresholds have 3 °C of hysteresis so the kaiju doesn't flicker between moods.
 
-## Build and run
+## Install
+
+1. Download `KaijuThermals-<version>-win-x64.zip` from the
+   [latest release](https://github.com/Juanpro621/kaiju-thermals/releases/latest).
+2. Unzip it anywhere you like (e.g. `C:\Tools\KaijuThermals`) and run `KaijuThermals.exe`.
+   It's a single self-contained exe for Windows 10/11 x64: no .NET or other install needed.
+3. Windows may show *"Windows protected your PC"* because the exe isn't code-signed:
+   click **More info → Run anyway**.
+4. For CPU temperature, see [below](#cpu-temperature).
+
+To uninstall, choose *Exit* from its menu and delete the folder.
+
+## Build from source
 
 Windows 10/11 (x64) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.10`).
 
@@ -28,11 +40,13 @@ Windows 10/11 (x64) and the [.NET 10 SDK](https://dotnet.microsoft.com/download)
 dotnet run --project src/KaijuMonitor
 ```
 
-Or build a single folder you can keep anywhere:
+Build the single self-contained exe (`publish/KaijuThermals.exe`):
 
 ```powershell
-dotnet publish src/KaijuMonitor -c Release -o publish
+dotnet publish src/KaijuMonitor -p:PublishProfile=win-x64
 ```
+
+The app icon is generated from the sprite sheet with `pwsh tools/make-icon.ps1`.
 
 ## CPU temperature
 
@@ -53,7 +67,7 @@ Without them the kaiju still works; it just judges heat from the GPU only.
 - **Left-click the tray icon** to hide or show the kaiju.
 - **Click-through** lets the mouse pass straight through it; turn it off again from the tray icon.
 - Hover the kaiju for full details (sensor names, GPU hot spot, RAM in GB).
-- Tune thresholds in `settings.json` next to the exe (`CpuWarm`, `CpuHot`, `GpuWarm`, `GpuHot`, `RamStuffed`, `PollMilliseconds`).
+- Tune thresholds in `settings.json` next to `KaijuThermals.exe` (`CpuWarm`, `CpuHot`, `GpuWarm`, `GpuHot`, `RamStuffed`, `PollMilliseconds`).
 
 It won't show over games in *exclusive* fullscreen; borderless windowed is fine.
 

@@ -10,9 +10,15 @@
     <Nullable>enable</Nullable>
     <PlatformTarget>x64</PlatformTarget>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AssemblyName>KaijuMonitor</AssemblyName>
+    <AssemblyName>KaijuThermals</AssemblyName>
     <RootNamespace>KaijuMonitor</RootNamespace>
+    <ApplicationIcon>Assets\kaiju.ico</ApplicationIcon>
     <Version>0.1.0</Version>
+    <Product>Kaiju Thermals</Product>
+    <AssemblyTitle>Kaiju Thermals</AssemblyTitle>
+    <Description>A pixel-art kaiju desktop pet that shows your PC's temperatures and load.</Description>
+    <Authors>Pablo Orantes</Authors>
+    <Copyright>Copyright (c) 2026 Pablo Orantes</Copyright>
     <!-- WFO0003: WinForms (tray only) wants DPI set in code; WPF owns the window, so the manifest is right. -->
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
   </PropertyGroup>
