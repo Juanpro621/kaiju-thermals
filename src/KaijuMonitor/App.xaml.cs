@@ -14,6 +14,14 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // Used by the installer, which waits for this before it starts the kaiju.
+        if (Array.IndexOf(e.Args, "--install-driver") >= 0)
+        {
+            InstallCpuTempDriver();
+            Shutdown();
+            return;
+        }
+
         // "--restarted" is passed when we relaunch ourselves elevated: give the old
         // instance a few seconds to exit and release the mutex.
         bool restarted = Array.IndexOf(e.Args, "--restarted") >= 0;
@@ -38,21 +46,21 @@ public partial class App : Application
 
         bool enableCpuTemp = Array.IndexOf(e.Args, "--enable-cpu-temp") >= 0;
         if (enableCpuTemp) InstallCpuTempDriver();
-        UpdateAutostart(enableCpuTemp);
+        UpdateAutostart(enableCpuTemp, turnOn: Array.IndexOf(e.Args, "--start-with-windows") >= 0);
 
         new MainWindow().Show();
     }
 
     /// <summary>
     /// Keeps "Start with Windows" pointing at this exe, and makes it start as administrator once the user
-    /// has turned on CPU temperature. Never turns it on by itself.
+    /// has turned on CPU temperature. Only turns it on if the user ticked it in the installer.
     /// </summary>
-    private static void UpdateAutostart(bool enableCpuTemp)
+    private static void UpdateAutostart(bool enableCpuTemp, bool turnOn)
     {
         try
         {
             bool cpuTempOn = Privileges.IsElevated && Privileges.IsPawnIoInstalled();
-            if (enableCpuTemp && cpuTempOn && Autostart.IsEnabled) Autostart.Enable();
+            if (turnOn || (enableCpuTemp && cpuTempOn && Autostart.IsEnabled)) Autostart.Enable();
             else Autostart.Refresh();
         }
         catch (Exception ex)

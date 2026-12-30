@@ -22,16 +22,21 @@ RAM from Win32. Thresholds have 3 °C of hysteresis so the kaiju doesn't flicker
 
 ## Install
 
-1. Download `KaijuThermals-<version>-win-x64.zip` from the
-   [latest release](https://github.com/Juanpro621/kaiju-thermals/releases/latest).
-2. Unzip it anywhere you like (e.g. `C:\Tools\KaijuThermals`) and run `KaijuThermals.exe`.
-   It's a single self-contained exe for Windows 10/11 x64: no .NET or other install needed.
-3. Windows may show *"Windows protected your PC"* because the exe isn't code-signed:
-   click **More info → Run anyway**.
-4. For CPU temperature, right-click the kaiju and pick **Enable CPU temperature** ([details](#cpu-temperature)).
+For Windows 10/11 x64. Nothing else needs to be installed first.
 
-To uninstall, turn off *Start with Windows* if you use it, choose *Exit* from the menu and delete the folder. If you enabled CPU temperature and no other
-hardware monitor needs it, also remove *PawnIO* in Windows Settings → Apps.
+1. Download `KaijuThermals-<version>-setup.exe` from the
+   [latest release](https://github.com/Juanpro621/kaiju-thermals/releases/latest) and run it.
+2. Windows may show *"Windows protected your PC"* because it isn't code-signed:
+   click **More info → Run anyway**.
+3. Choose whether the kaiju should start with Windows and show the [CPU temperature](#cpu-temperature).
+
+To update, run the newer setup; your settings are kept. To uninstall, use Windows Settings → Apps. The PawnIO driver
+has its own entry there, so you can keep it if another hardware monitor needs it.
+
+### Portable version
+
+`KaijuThermals-<version>-win-x64.zip` holds a single exe that runs from any folder. To remove it, turn off
+*Start with Windows* if you use it, choose *Exit* from the menu, then delete the exe and `%LOCALAPPDATA%\KaijuThermals`.
 
 ## Build from source
 
@@ -47,7 +52,8 @@ Build the single self-contained exe (`publish/KaijuThermals.exe`):
 dotnet publish src/KaijuMonitor -p:PublishProfile=win-x64
 ```
 
-Build the release zips, with license notices and third-party sources, using `pwsh tools/package.ps1`.
+Build everything for a release (installer, portable zip, third-party sources) with `pwsh tools/package.ps1`. It needs
+[Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`).
 
 The app icon is generated from the sprite sheet with `pwsh tools/make-icon.ps1`.
 
@@ -68,8 +74,8 @@ Right-click the kaiju and tick **Start with Windows**. It starts the same way it
 
 - **Without CPU temperature:** as a normal startup app.
 - **With CPU temperature on:** as administrator through a Windows scheduled task, so there is no prompt at login.
-  Keep the exe somewhere other programs can't change it, such as a folder in `C:\Program Files`: whatever sits at
-  that path is started with admin rights.
+  Use the installed version for this: all its files are in `C:\Program Files`, where other programs can't change them.
+  The portable exe unpacks some of its files to your temp folder, so malware could use it to get admin rights.
 
 Without them the kaiju still works; it just judges heat from the GPU only.
 
@@ -81,7 +87,7 @@ Without them the kaiju still works; it just judges heat from the GPU only.
 - **Left-click the tray icon** to hide or show the kaiju.
 - **Click-through** lets the mouse pass straight through it; turn it off again from the tray icon.
 - Hover the kaiju for full details (sensor names, GPU hot spot, RAM in GB).
-- Tune thresholds in `settings.json` next to `KaijuThermals.exe` (`CpuWarm`, `CpuHot`, `GpuWarm`, `GpuHot`, `RamStuffed`, `PollMilliseconds`).
+- Tune thresholds in `%LOCALAPPDATA%\KaijuThermals\settings.json` (`CpuWarm`, `CpuHot`, `GpuWarm`, `GpuHot`, `RamStuffed`, `PollMilliseconds`).
 
 It won't show over games in *exclusive* fullscreen; borderless windowed is fine.
 

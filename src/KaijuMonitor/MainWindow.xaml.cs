@@ -34,6 +34,7 @@ public partial class MainWindow : Window
     private string? _sensorError;
     private bool _exiting;
     private bool _placed;
+    private bool _oldPosition;
 
     public MainWindow()
     {
@@ -90,14 +91,18 @@ public partial class MainWindow : Window
     /// </summary>
     private void OnSizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (!_placed || e.PreviousSize.Width == 0) return;
+        if (!_placed || _oldPosition || e.PreviousSize.Width == 0) return;
         Left -= e.NewSize.Width - e.PreviousSize.Width;
         Top -= e.NewSize.Height - e.PreviousSize.Height;
-        if (_settings.Left is not null)
-        {
-            _settings.Left = Left;
-            _settings.Top = Top;
-        }
+    }
+
+    private void SavePosition()
+    {
+        _settings.Right = Left + ActualWidth;
+        _settings.Bottom = Top + ActualHeight;
+        _settings.Left = _settings.Top = null;
+        _oldPosition = false;
+        _settings.Save();
     }
 
     internal void ExitApp()
@@ -187,6 +192,7 @@ public partial class MainWindow : Window
         string details = BuildDetails(s);
         KaijuImage.ToolTip = details;
         _tray?.SetText(s);
+        if (_oldPosition) Dispatcher.InvokeAsync(() => { if (_oldPosition) SavePosition(); }, DispatcherPriority.Background);
     }
 
     private void AddLine(string label, float? temp, float warm, float hot, float? load)
@@ -225,9 +231,7 @@ public partial class MainWindow : Window
     {
         if (e.ButtonState != MouseButtonState.Pressed) return;
         DragMove();
-        _settings.Left = Left;
-        _settings.Top = Top;
-        _settings.Save();
+        SavePosition();
     }
 
     private void Root_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
@@ -254,8 +258,11 @@ public partial class MainWindow : Window
     private void PlaceWindow()
     {
         Rect area = SystemParameters.WorkArea;
-        double left = _settings.Left ?? area.Right - ActualWidth - 24;
-        double top = _settings.Top ?? area.Bottom - ActualHeight - 24;
+        double left = _settings.Left ?? (_settings.Right ?? area.Right - 24) - ActualWidth;
+        double top = _settings.Top ?? (_settings.Bottom ?? area.Bottom - 24) - ActualHeight;
+        // An old top-left position was saved with all numbers showing, so it only fits once they do again:
+        // until then grow down and to the right, then switch to the bottom-right corner.
+        _oldPosition = _settings.Left is not null;
 
         // Saved spot may be on a monitor that's no longer connected.
         double vsLeft = SystemParameters.VirtualScreenLeft, vsTop = SystemParameters.VirtualScreenTop;
@@ -302,8 +309,7 @@ public partial class MainWindow : Window
 
     internal void ResetPosition()
     {
-        _settings.Left = null;
-        _settings.Top = null;
+        _settings.Left = _settings.Top = _settings.Right = _settings.Bottom = null;
         PlaceWindow();
         _settings.Save();
     }

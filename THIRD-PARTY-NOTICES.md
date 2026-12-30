@@ -1,6 +1,6 @@
 # Third-party notices
 
-Kaiju Thermals itself is MIT licensed (see `LICENSE`). `KaijuThermals.exe` also contains the components
+Kaiju Thermals itself is MIT licensed (see `LICENSE`). The app also contains the components
 below, unmodified, each under its own license. Full license texts are in the `licenses` folder.
 
 | Component | Version | License | Source code |
@@ -21,7 +21,7 @@ PawnIO - Input-output driver. Copyright (C) namazso <admin@namazso.eu>.
 
 The installer is the unmodified official release from https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0
 (SHA-256 `1f519a22e47187f70a1379a48ca604981c4fcf694f4e65b734aaa74a9fba3032`). It only runs if you choose
-*Enable CPU temperature* and PawnIO isn't installed yet. PawnIO is a separate program: Kaiju Thermals talks to
+*Enable CPU temperature*, in the app or its setup, and PawnIO isn't installed yet. PawnIO is a separate program: Kaiju Thermals talks to
 it, through LibreHardwareMonitorLib, only over the driver's device IO control interface. The author's full
 license statement, including the exception that covers this, is in `licenses/PawnIO-README.md`.
 
@@ -37,4 +37,9 @@ Copyright 2010-2025 James F. Bellinger <http://software.seekye.com/hidsharp>
 
 Mono.Posix is Copyright (c) 2021 Mono Project (`licenses/Mono.Posix-MIT.txt`). .NET is Copyright (c) .NET
 Foundation and Contributors. The .NET license and
-its own third-party notices are in `licenses/dotnet` in the release zip.
+its own third-party notices are in `licenses/dotnet` in the release zip and the installed folder.
+
+## Inno Setup
+
+The installer is made with [Inno Setup](https://jrsoftware.org/isinfo.php), Copyright (C) 1997-2026 Jordan Russell,
+portions Copyright (C) 2000-2026 Martijn Laan.

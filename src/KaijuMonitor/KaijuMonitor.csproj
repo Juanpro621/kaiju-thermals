@@ -13,7 +13,7 @@
     <AssemblyName>KaijuThermals</AssemblyName>
     <RootNamespace>KaijuMonitor</RootNamespace>
     <ApplicationIcon>Assets\kaiju.ico</ApplicationIcon>
-    <Version>0.1.2</Version>
+    <Version>0.2.0</Version>
     <Product>Kaiju Thermals</Product>
     <AssemblyTitle>Kaiju Thermals</AssemblyTitle>
     <Description>A pixel-art kaiju desktop pet that shows your PC's temperatures and load.</Description>
