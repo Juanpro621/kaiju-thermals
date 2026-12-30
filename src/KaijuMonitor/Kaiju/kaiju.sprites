@@ -1,0 +1,119 @@
+# Kaiju Monitor sprite sheet
+# ---------------------------------------------------------------
+# !palette        lines: <char> <RRGGBB>
+# !sprite NAME    full rows follow ('.' = transparent)
+# !overlay NAME   lines "row|content" drawn over the kaiju:
+#                 '.' keeps the pixel, '_' clears it, other chars set it
+# 'S' (spines) is recoloured at runtime depending on the kaiju's mood.
+
+!palette
+K 1E2A22
+G 5DBB63
+D 3E8E47
+L D4EFB0
+S E8F5E9
+W FFFFFF
+P 1B1B1B
+C F49AB4
+M 7A2230
+T FFFDF0
+B 7FD3FF
+Z F5F5F5
+m 9A9A9A
+n D0D0D0
+A C9F6FF
+a 29B6F6
+w FFFFFF
+
+!sprite kaiju
+............................
+.............K..KKKKKKK.....
+............KSKKGGGGGGGK....
+...........KSSKGGGGGGGGGK...
+...........KKKGGGGGGGGGGGK..
+..........K..KGGGGGWWWWGGK..
+.........KSKKGGGGGGWPPWGGGK.
+........KSSKGGGGGGGWPPWGGGGK
+........KKKKGGGGGGGWWWWGGGGK
+........K..KGGGGGGCCGMMMMMMK
+.......KSKKGGGGGGGGGKKKKKKK.
+......KSSKGGGGGGGLLLLLK.....
+......KKKKGGGGGGLLLLLLGKK...
+......K..KGGGGGLLLLLLLGGTK..
+.....KSKKDGGGGLLLLLLLGKK....
+....KSSKDDGGGGLLLLLLLGK.....
+..K.KKKKDDGGGGLLLLLLLGK.....
+.KGKKKKKDGGGGGGLLLLLLGK.....
+.KGGGGGGDGGGGGGLLLLLLGK.....
+..KKGGGGGGGGGGGGGLLLLGK.....
+....KKKKDGGGGGGGGGGGGK......
+........KDGGGK.KDGGGGK......
+........KTKTKK.KTKTKTK......
+............................
+
+# eyes shut (blinking / sleeping)
+!overlay blink
+5|...................GGGG
+6|...................GGGG
+7|...................KKKK
+8|...................GGGG
+
+# looking up (busy, stomping)
+!overlay lookup
+5|...................WPPW
+6|...................WPPW
+7|...................WWWW
+8|...................WWWW
+
+# roar: jaw drops open
+!overlay roar
+9|.....................TMTMTMK
+10|....................KMMMMMMK
+11|.....................KKKKKK
+
+# hamster cheeks (RAM nearly full)
+!overlay cheeks
+8|.................CC
+9|................CCCC
+10|.................CC
+
+# stomp frames: lift the back foot / the front foot
+!overlay stepBack
+21|........KTKTKK
+22|........______
+
+!overlay stepFront
+21|...............KTKTKTK
+22|..............._______
+
+!sprite sweat
+.K.
+KBK
+KBK
+.K.
+
+!sprite zBig
+ZZZZZ
+...Z.
+..Z..
+.Z...
+ZZZZZ
+
+!sprite zSmall
+ZZZZ
+..Z.
+.Z..
+ZZZZ
+
+!sprite smoke
+.mnm.
+mnnnm
+mmnmm
+.mmm.
+
+!sprite breath
+..aaaa......
+.aAAAAaaa...
+awwwwAAAAaaa
+.aAAAAaaa...
+..aaaa......
