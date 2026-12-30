@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
 
 namespace KaijuMonitor.Interop;
 
@@ -28,6 +29,18 @@ internal static class Native
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool DestroyIcon(IntPtr hIcon);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool SetForegroundWindow(IntPtr hWnd);
+
+    public const uint GENERIC_READ = 0x80000000;
+    public const uint FILE_SHARE_READ_WRITE = 0x3;
+    public const uint OPEN_EXISTING = 3;
+
+    [DllImport("kernel32.dll", EntryPoint = "CreateFileW", CharSet = CharSet.Unicode, SetLastError = true)]
+    public static extern SafeFileHandle CreateFile(string fileName, uint access, uint share, IntPtr security,
+        uint creation, uint flags, IntPtr template);
 
     [StructLayout(LayoutKind.Sequential)]
     public struct MEMORYSTATUSEX

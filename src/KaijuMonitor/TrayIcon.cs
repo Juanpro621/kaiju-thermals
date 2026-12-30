@@ -38,7 +38,13 @@ internal sealed class TrayIcon : IDisposable
         };
     }
 
-    public void ShowMenuAtCursor() => _menu.Show(WinForms.Cursor.Position);
+    public void ShowMenuAtCursor()
+    {
+        _menu.Show(WinForms.Cursor.Position);
+        // The kaiju's window never takes focus, so the menu wouldn't have it either and would never notice
+        // a click elsewhere. Give the menu focus: losing it is what closes it.
+        Native.SetForegroundWindow(_menu.Handle);
+    }
 
     public void SetText(SystemSnapshot s)
     {
