@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Threading;
 using System.Windows;
 using KaijuMonitor.Sensors;
@@ -35,9 +36,29 @@ public partial class App : Application
             return;
         }
 
-        if (Array.IndexOf(e.Args, "--enable-cpu-temp") >= 0) InstallCpuTempDriver();
+        bool enableCpuTemp = Array.IndexOf(e.Args, "--enable-cpu-temp") >= 0;
+        if (enableCpuTemp) InstallCpuTempDriver();
+        UpdateAutostart(enableCpuTemp);
 
         new MainWindow().Show();
+    }
+
+    /// <summary>
+    /// Keeps "Start with Windows" pointing at this exe, and makes it start as administrator once the user
+    /// has turned on CPU temperature. Never turns it on by itself.
+    /// </summary>
+    private static void UpdateAutostart(bool enableCpuTemp)
+    {
+        try
+        {
+            bool cpuTempOn = Privileges.IsElevated && Privileges.IsPawnIoInstalled();
+            if (enableCpuTemp && cpuTempOn && Autostart.IsEnabled) Autostart.Enable();
+            else Autostart.Refresh();
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(ex.Message);   // not worth stopping the kaiju for
+        }
     }
 
     /// <summary>Second half of the "Enable CPU temperature" menu item, after the restart as administrator.</summary>

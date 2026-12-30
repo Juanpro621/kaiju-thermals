@@ -103,8 +103,37 @@ internal sealed class TrayIcon : IDisposable
         UpdateCpuTempItem(cpuTemp);
         menu.Opening += (_, _) => UpdateCpuTempItem(cpuTemp);
 
+        var autostart = new WinForms.ToolStripMenuItem();
+        autostart.Click += (_, _) => ToggleAutostart();
+        menu.Items.Add(autostart);
+        UpdateAutostartItem(autostart);
+        menu.Opening += (_, _) => UpdateAutostartItem(autostart);
+
         menu.Items.Add("Exit", null, (_, _) => _window.ExitApp());
         return menu;
+    }
+
+    private static void UpdateAutostartItem(WinForms.ToolStripMenuItem item)
+    {
+        item.Checked = Autostart.IsEnabled;
+        item.Text = Privileges.IsElevated ? "Start with Windows (as administrator, no prompt)" : "Start with Windows";
+    }
+
+    private static void ToggleAutostart()
+    {
+        try
+        {
+            if (Autostart.IsEnabled) Autostart.Disable();
+            else Autostart.Enable();
+        }
+        catch (Win32Exception)
+        {
+            // User said no to the UAC prompt; nothing changed.
+        }
+        catch (Exception ex)
+        {
+            WinForms.MessageBox.Show($"Couldn't change the startup setting.\n\n{ex.Message}", "Kaiju Thermals");
+        }
     }
 
     private static void UpdateCpuTempItem(WinForms.ToolStripMenuItem item)

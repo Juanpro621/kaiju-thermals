@@ -30,7 +30,7 @@ RAM from Win32. Thresholds have 3 °C of hysteresis so the kaiju doesn't flicker
    click **More info → Run anyway**.
 4. For CPU temperature, right-click the kaiju and pick **Enable CPU temperature** ([details](#cpu-temperature)).
 
-To uninstall, choose *Exit* from its menu and delete the folder. If you enabled CPU temperature and no other
+To uninstall, turn off *Start with Windows* if you use it, choose *Exit* from the menu and delete the folder. If you enabled CPU temperature and no other
 hardware monitor needs it, also remove *PawnIO* in Windows Settings → Apps.
 
 ## Build from source
@@ -62,13 +62,22 @@ Right-click the kaiju (or the tray icon) and pick **Enable CPU temperature**. Af
 PawnIO's own installer window opens if the driver is missing, and the kaiju comes back with CPU temperature on.
 The driver stays installed; next time, the same menu item just restarts the kaiju as administrator.
 
+## Start with Windows
+
+Right-click the kaiju and tick **Start with Windows**. It starts the same way it is running when you tick it:
+
+- **Without CPU temperature:** as a normal startup app.
+- **With CPU temperature on:** as administrator through a Windows scheduled task, so there is no prompt at login.
+  Keep the exe somewhere other programs can't change it, such as a folder in `C:\Program Files`: whatever sits at
+  that path is started with admin rights.
+
 Without them the kaiju still works; it just judges heat from the GPU only.
 
 ## Using it
 
 - **Drag** the kaiju to move it. The position is remembered.
 - **Right-click** the kaiju, or use the tray icon, for the menu: show/hide numbers, click-through,
-  size (2x–6x), reset position, enable CPU temperature, exit.
+  size (2x–6x), reset position, enable CPU temperature, start with Windows, exit.
 - **Left-click the tray icon** to hide or show the kaiju.
 - **Click-through** lets the mouse pass straight through it; turn it off again from the tray icon.
 - Hover the kaiju for full details (sensor names, GPU hot spot, RAM in GB).
