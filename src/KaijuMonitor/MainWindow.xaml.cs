@@ -201,9 +201,9 @@ public partial class MainWindow : Window
     private static string? CpuTempHint(SystemSnapshot s)
     {
         if (s.CpuTemp is not null) return null;
-        if (!Privileges.IsElevated) return "CPU temp needs admin";
-        if (!Privileges.IsPawnIoInstalled()) return "CPU temp needs PawnIO";
-        return "no CPU temp sensor";
+        return Privileges.IsElevated && Privileges.IsPawnIoInstalled()
+            ? "no CPU temp sensor"
+            : "CPU temp off: right-click me";
     }
 
     private string BuildDetails(SystemSnapshot s)

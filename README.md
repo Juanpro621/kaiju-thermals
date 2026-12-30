@@ -28,9 +28,10 @@ RAM from Win32. Thresholds have 3 °C of hysteresis so the kaiju doesn't flicker
    It's a single self-contained exe for Windows 10/11 x64: no .NET or other install needed.
 3. Windows may show *"Windows protected your PC"* because the exe isn't code-signed:
    click **More info → Run anyway**.
-4. For CPU temperature, see [below](#cpu-temperature).
+4. For CPU temperature, right-click the kaiju and pick **Enable CPU temperature** ([details](#cpu-temperature)).
 
-To uninstall, choose *Exit* from its menu and delete the folder.
+To uninstall, choose *Exit* from its menu and delete the folder. If you enabled CPU temperature and no other
+hardware monitor needs it, also remove *PawnIO* in Windows Settings → Apps.
 
 ## Build from source
 
@@ -46,16 +47,20 @@ Build the single self-contained exe (`publish/KaijuThermals.exe`):
 dotnet publish src/KaijuMonitor -p:PublishProfile=win-x64
 ```
 
+Build the release zips, with license notices and third-party sources, using `pwsh tools/package.ps1`.
+
 The app icon is generated from the sprite sheet with `pwsh tools/make-icon.ps1`.
 
 ## CPU temperature
 
 GPU temperature, loads and RAM work as a normal user. **CPU temperature needs two things:**
 
-1. The **PawnIO** driver installed (LibreHardwareMonitor 0.9.6+ uses it instead of the old WinRing0 driver):
-   `winget install namazso.PawnIO` or the installer from https://pawnio.eu.
-2. The app running **as administrator**: right-click the kaiju (or the tray icon) and pick
-   *Restart as administrator*.
+1. The **PawnIO** driver. Its official installer is built into the exe, so there is nothing else to download.
+2. The app running **as administrator**.
+
+Right-click the kaiju (or the tray icon) and pick **Enable CPU temperature**. After one Windows admin prompt,
+PawnIO's own installer window opens if the driver is missing, and the kaiju comes back with CPU temperature on.
+The driver stays installed; next time, the same menu item just restarts the kaiju as administrator.
 
 Without them the kaiju still works; it just judges heat from the GPU only.
 
@@ -63,7 +68,7 @@ Without them the kaiju still works; it just judges heat from the GPU only.
 
 - **Drag** the kaiju to move it. The position is remembered.
 - **Right-click** the kaiju, or use the tray icon, for the menu: show/hide numbers, click-through,
-  size (2x–6x), reset position, restart as admin, exit.
+  size (2x–6x), reset position, enable CPU temperature, exit.
 - **Left-click the tray icon** to hide or show the kaiju.
 - **Click-through** lets the mouse pass straight through it; turn it off again from the tray icon.
 - Hover the kaiju for full details (sensor names, GPU hot spot, RAM in GB).
@@ -83,6 +88,6 @@ pwsh tools/preview-sprites.ps1   # writes docs/kaiju-moods.png
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Sensor access uses
+MIT, see [LICENSE](LICENSE). The exe also contains third-party components under their own licenses, including
 [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0) and the
-[PawnIO](https://pawnio.eu) driver, which you install separately.
+[PawnIO](https://pawnio.eu) driver installer (GPL-2.0): see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

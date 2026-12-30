@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Windows;
+using KaijuMonitor.Sensors;
 
 namespace KaijuMonitor;
 
@@ -34,7 +35,31 @@ public partial class App : Application
             return;
         }
 
+        if (Array.IndexOf(e.Args, "--enable-cpu-temp") >= 0) InstallCpuTempDriver();
+
         new MainWindow().Show();
+    }
+
+    /// <summary>Second half of the "Enable CPU temperature" menu item, after the restart as administrator.</summary>
+    private static void InstallCpuTempDriver()
+    {
+        if (!Privileges.IsElevated || Privileges.IsPawnIoInstalled()) return;
+
+        string? problem = null;
+        try
+        {
+            PawnIoSetup.Run();
+        }
+        catch (Exception ex)
+        {
+            problem = ex.Message;
+        }
+
+        if (Privileges.IsPawnIoInstalled()) return;
+        MessageBox.Show(
+            "The PawnIO driver wasn't installed, so CPU temperature stays off. Everything else works as usual." +
+            (problem is null ? "" : $"\n\n{problem}"),
+            "Kaiju Thermals", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     protected override void OnExit(ExitEventArgs e)

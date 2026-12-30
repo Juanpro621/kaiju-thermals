@@ -13,7 +13,7 @@
     <AssemblyName>KaijuThermals</AssemblyName>
     <RootNamespace>KaijuMonitor</RootNamespace>
     <ApplicationIcon>Assets\kaiju.ico</ApplicationIcon>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Product>Kaiju Thermals</Product>
     <AssemblyTitle>Kaiju Thermals</AssemblyTitle>
     <Description>A pixel-art kaiju desktop pet that shows your PC's temperatures and load.</Description>
@@ -29,6 +29,8 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Kaiju\kaiju.sprites" LogicalName="KaijuMonitor.kaiju.sprites" />
+    <!-- Official, unmodified PawnIO 2.2.0 installer; its SHA-256 is pinned in Sensors/PawnIoSetup.cs. -->
+    <EmbeddedResource Include="Assets\PawnIO_setup.exe" LogicalName="KaijuMonitor.PawnIO_setup.exe" />
   </ItemGroup>
 
 </Project>

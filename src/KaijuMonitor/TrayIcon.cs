@@ -91,21 +91,33 @@ internal sealed class TrayIcon : IDisposable
         menu.Items.Add("Reset position", null, (_, _) => _window.ResetPosition());
 
         menu.Items.Add(new WinForms.ToolStripSeparator());
-        if (!Privileges.IsElevated)
-        {
-            menu.Items.Add("Restart as administrator (CPU temp)", null, (_, _) => RestartElevated());
-        }
+        var cpuTemp = new WinForms.ToolStripMenuItem();
+        cpuTemp.Click += (_, _) => EnableCpuTemp();
+        menu.Items.Add(cpuTemp);
+        UpdateCpuTempItem(cpuTemp);
+        menu.Opening += (_, _) => UpdateCpuTempItem(cpuTemp);
+
         menu.Items.Add("Exit", null, (_, _) => _window.ExitApp());
         return menu;
     }
 
-    private void RestartElevated()
+    private static void UpdateCpuTempItem(WinForms.ToolStripMenuItem item)
+    {
+        bool installed = Privileges.IsPawnIoInstalled();
+        item.Available = !installed || !Privileges.IsElevated;
+        item.Text = installed
+            ? "Enable CPU temperature (restart as administrator)"
+            : "Enable CPU temperature (installs the PawnIO driver)...";
+    }
+
+    /// <summary>Restarts elevated; the new instance installs PawnIO first if it's missing (see App).</summary>
+    private void EnableCpuTemp()
     {
         var psi = new ProcessStartInfo(Environment.ProcessPath!)
         {
             UseShellExecute = true,
             Verb = "runas",
-            Arguments = "--restarted",
+            Arguments = "--restarted --enable-cpu-temp",
         };
         try
         {
